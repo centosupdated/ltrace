@@ -1,7 +1,7 @@
 Summary: Tracks runtime library calls from dynamically linked executables
 Name: ltrace
 Version: 0.7.91
-Release: 27%{?dist}
+Release: 28%{?dist}
 URL: http://ltrace.alioth.debian.org/
 License: GPLv2+
 Group: Development/Debuggers
@@ -106,6 +106,9 @@ Patch27: ltrace-rh1423913.patch
 # AARCH64 large parameters and syscall testsuite fixes.
 Patch28: ltrace-0.7.91-aarch64-params.patch
 
+# IA64 CET support
+Patch29: ltrace-0.7.91-cet.patch
+
 %description
 Ltrace is a debugging program which runs a specified command until the
 command exits.  While the command is executing, ltrace intercepts and
@@ -146,6 +149,7 @@ execution of processes.
 %patch26 -p1
 %patch27 -p1
 %patch28 -p1
+%patch29 -p1
 
 %build
 autoreconf -i
@@ -171,6 +175,9 @@ echo ====================TESTING END=====================
 %{_datadir}/ltrace
 
 %changelog
+* Tue Nov 05 2019 DJ Delorie <dj@redhat.com> - 0.7.91-28
+- Support Intel CET PLTs (#1655368)
+
 * Fri Jul 06 2018 DJ Delorie <dj@redhat.com> - 0.7.91-27
 - Fix aarch64 long parameters (via $r8) support.
 - Make system_call_params test compare more exactly.
