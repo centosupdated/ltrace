@@ -1,7 +1,7 @@
 Summary: Tracks runtime library calls from dynamically linked executables
 Name: ltrace
 Version: 0.7.91
-Release: 15%{?dist}
+Release: 16%{?dist}
 URL: http://ltrace.alioth.debian.org/
 License: GPLv2+
 Group: Development/Debuggers
@@ -97,6 +97,10 @@ Patch21: ltrace-0.7.91-multithread-no-f-2.patch
 Patch22: ltrace-rh1225550.patch
 Patch23: ltrace-rh1225568.patch
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=1064406
+# https://bugzilla.redhat.com/show_bug.cgi?id=1360259
+Patch24: ltrace-0.7.2-e_machine.patch
+
 %description
 Ltrace is a debugging program which runs a specified command until the
 command exits.  While the command is executing, ltrace intercepts and
@@ -133,6 +137,7 @@ execution of processes.
 %patch21 -p1
 %patch22 -p1
 %patch23 -p1
+%patch24 -p1
 
 %build
 %configure
@@ -157,6 +162,9 @@ echo ====================TESTING END=====================
 %{_datadir}/ltrace
 
 %changelog
+* Tue Jul 23 2019 DJ Delorie <dj@redhat.com> - 0.7.91-16
+- Fix crash when run on certain processes with the -S option (#1360259)
+
 * Fri May 25 2018 DJ Delorie <dj@redhat.com> - 0.7.91-15
 - Enable -w via libdw (#1449588)
 
